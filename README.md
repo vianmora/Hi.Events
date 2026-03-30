@@ -1,5 +1,9 @@
 <div align="center">
 
+> **Unofficial fork** — This is a personal fork of [HiEventsDev/hi.events](https://github.com/HiEventsDev/hi.events). For official support, documentation, and releases, refer to the upstream project.
+
+![Last sync](https://img.shields.io/github/last-commit/vianmora/Hi.Events/develop?label=last%20sync)
+
 <img src=".github/assets/readme-banner.png" alt="Hi.Events - Open-source event ticketing and management platform" width="100%">
 
 # Hi.Events
