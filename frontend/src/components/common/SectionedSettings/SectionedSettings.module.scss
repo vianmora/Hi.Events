@@ -1,12 +1,16 @@
 @use "../../../styles/mixins";
 
+.container {
+  container-type: inline-size;
+}
+
 .layout {
   display: grid;
   grid-template-columns: 208px minmax(0, 1080px);
   align-items: start;
   gap: 32px;
 
-  @include mixins.respond-below(lg) {
+  @include mixins.respond-below(lg, true) {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
@@ -20,7 +24,7 @@
   flex-direction: column;
   gap: 20px;
 
-  @include mixins.respond-below(lg) {
+  @include mixins.respond-below(lg, true) {
     display: none;
   }
 }
@@ -102,7 +106,7 @@
 .picker {
   display: none;
 
-  @include mixins.respond-below(lg) {
+  @include mixins.respond-below(lg, true) {
     display: block;
   }
 }

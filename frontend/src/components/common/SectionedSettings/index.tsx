@@ -192,86 +192,88 @@ export const SectionedSettings = ({navLabel, basePath, groups, isReady}: Section
         <UnsavedSettingsContext.Provider value={reportUnsavedSettings}>
             <SettingsSubsectionContext.Provider value={registerSubsection}>
                 <PageBody>
-                    <div className={classes.layout}>
-                        <nav className={classes.nav} aria-label={navLabel}>
-                            {visibleGroups.map(group => (
-                                <div key={group.label} className={classes.group}>
-                                    <div className={classes.groupLabel}>{group.label}</div>
-                                    {group.sections.map(section => (
-                                        <div key={section.slug}>
-                                            <NavLink
-                                                to={sectionPath(section)}
-                                                onClick={scrollMainToTop}
-                                                className={({isActive}) => classNames(classes.link, {
-                                                    [classes.active]: isActive,
-                                                    [classes.danger]: section.tone === 'danger',
-                                                })}
-                                            >
-                                                <section.icon size={16} stroke={1.5}/>
-                                                <span>{section.label}</span>
-                                            </NavLink>
-                                            {section === activeSection && subsections.length > 0 && (
-                                                <ul className={classes.subsections}>
-                                                    {subsections.map(subsection => (
-                                                        <li key={subsection.id}>
-                                                            <a
-                                                                href={`#${subsection.id}`}
-                                                                onClick={(event) => handleSubsectionClick(event, subsection.id)}
-                                                                aria-current={subsection.id === activeSubsectionId ? 'location' : undefined}
-                                                                className={classNames(classes.subsectionLink, {
-                                                                    [classes.subsectionActive]: subsection.id === activeSubsectionId,
-                                                                })}
-                                                            >
-                                                                {subsection.label}
-                                                            </a>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                            ))}
-                        </nav>
+                    <div className={classes.container}>
+                        <div className={classes.layout}>
+                            <nav className={classes.nav} aria-label={navLabel}>
+                                {visibleGroups.map(group => (
+                                    <div key={group.label} className={classes.group}>
+                                        <div className={classes.groupLabel}>{group.label}</div>
+                                        {group.sections.map(section => (
+                                            <div key={section.slug}>
+                                                <NavLink
+                                                    to={sectionPath(section)}
+                                                    onClick={scrollMainToTop}
+                                                    className={({isActive}) => classNames(classes.link, {
+                                                        [classes.active]: isActive,
+                                                        [classes.danger]: section.tone === 'danger',
+                                                    })}
+                                                >
+                                                    <section.icon size={16} stroke={1.5}/>
+                                                    <span>{section.label}</span>
+                                                </NavLink>
+                                                {section === activeSection && subsections.length > 0 && (
+                                                    <ul className={classes.subsections}>
+                                                        {subsections.map(subsection => (
+                                                            <li key={subsection.id}>
+                                                                <a
+                                                                    href={`#${subsection.id}`}
+                                                                    onClick={(event) => handleSubsectionClick(event, subsection.id)}
+                                                                    aria-current={subsection.id === activeSubsectionId ? 'location' : undefined}
+                                                                    className={classNames(classes.subsectionLink, {
+                                                                        [classes.subsectionActive]: subsection.id === activeSubsectionId,
+                                                                    })}
+                                                                >
+                                                                    {subsection.label}
+                                                                </a>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                ))}
+                            </nav>
 
-                        <Select
-                            className={classes.picker}
-                            aria-label={t`Settings section`}
-                            allowDeselect={false}
-                            value={activeSection?.slug ?? null}
-                            data={visibleGroups.map(group => ({
-                                group: group.label,
-                                items: group.sections.flatMap(section => [
-                                    {value: section.slug, label: section.label},
-                                    ...(section === activeSection
-                                        ? subsections.map(subsection => ({value: `#${subsection.id}`, label: subsection.label}))
-                                        : []),
-                                ]),
-                            }))}
-                            renderOption={({option}) => (
-                                <span className={classNames({[classes.pickerSubsection]: option.value.startsWith('#')})}>
-                                    {option.label}
-                                </span>
-                            )}
-                            onChange={(value) => {
-                                if (!value) {
-                                    return;
-                                }
-                                if (value.startsWith('#')) {
-                                    goToSubsection(value.slice(1));
-                                    return;
-                                }
-                                navigate(`${basePath}/${value}`);
-                                scrollMainToTop();
-                            }}
-                        />
+                            <Select
+                                className={classes.picker}
+                                aria-label={t`Settings section`}
+                                allowDeselect={false}
+                                value={activeSection?.slug ?? null}
+                                data={visibleGroups.map(group => ({
+                                    group: group.label,
+                                    items: group.sections.flatMap(section => [
+                                        {value: section.slug, label: section.label},
+                                        ...(section === activeSection
+                                            ? subsections.map(subsection => ({value: `#${subsection.id}`, label: subsection.label}))
+                                            : []),
+                                    ]),
+                                }))}
+                                renderOption={({option}) => (
+                                    <span className={classNames({[classes.pickerSubsection]: option.value.startsWith('#')})}>
+                                        {option.label}
+                                    </span>
+                                )}
+                                onChange={(value) => {
+                                    if (!value) {
+                                        return;
+                                    }
+                                    if (value.startsWith('#')) {
+                                        goToSubsection(value.slice(1));
+                                        return;
+                                    }
+                                    navigate(`${basePath}/${value}`);
+                                    scrollMainToTop();
+                                }}
+                            />
 
-                        <div className={classes.content}>
-                            {activeSection && ActiveComponent && (
-                                <div id={activeSection.anchorId} key={activeSection.slug}>
-                                    <ActiveComponent/>
-                                </div>
-                            )}
+                            <div className={classes.content}>
+                                {activeSection && ActiveComponent && (
+                                    <div id={activeSection.anchorId} key={activeSection.slug}>
+                                        <ActiveComponent/>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     </div>
                 </PageBody>
